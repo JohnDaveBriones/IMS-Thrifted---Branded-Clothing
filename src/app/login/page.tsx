@@ -10,7 +10,7 @@ export default async function LoginPage() {
         <div className="w-full max-w-md">
           <div className="mb-8 flex flex-col items-center text-center">
             <img
-              src="/brand.png"
+              src="/Brand.png"
               alt="Thrifted & Branded Surplus Clothing"
               className="h-48 w-auto object-contain"
               loading="eager"

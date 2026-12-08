@@ -6,7 +6,7 @@ export function BrandMark({ className = "h-20 w-20" }: { className?: string }) {
       className={`grid shrink-0 place-items-center overflow-hidden rounded-[10px] ${className}`}
     >
       <img
-        src="/brand.png"
+        src="/Brand.png"
         alt="Thrifted & Branded logo"
         className="h-[90%] w-[90%] object-contain"
         loading="eager"
