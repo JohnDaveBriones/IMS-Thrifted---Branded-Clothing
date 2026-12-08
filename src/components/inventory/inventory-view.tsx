@@ -227,11 +227,11 @@ export async function InventoryView({
               </thead>
               <tbody>
                 {items.map((item) => (
-                  <tr
-                    key={item.id}
-                    className="border-b border-line-soft transition last:border-b-0 hover:bg-panel/30"
-                  >
-                    <td className="px-4 py-3.5 text-[11.5px] uppercase tracking-wide text-muted">
+              <tr
+                key={item.id}
+                className="table-row-zebra border-b border-line-soft transition last:border-b-0 hover:bg-panel/30"
+              >
+                    <td className="px-4 py-3.5 font-mono text-[11.5px] uppercase tracking-wide text-muted">
                       ITM-{String(item.id).padStart(3, "0")}
                     </td>
                     <td className="px-4 py-3.5 text-[13px] font-semibold text-ink">

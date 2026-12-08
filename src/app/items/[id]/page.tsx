@@ -7,6 +7,8 @@ import { StatusBadge } from "@/components/ui/badge";
 import { ChevronLeftIcon } from "@/components/icons";
 import { ReviewPanel } from "./review-panel";
 
+import { ImageViewer } from "@/components/image-viewer";
+
 export const dynamic = "force-dynamic";
 
 function money(value: number) {
@@ -90,11 +92,7 @@ export default async function ItemDetailsPage({
 
           {item.imageUrl && (
             <div className="mt-4">
-              <img
-                src={item.imageUrl}
-                alt={`Photo of ${item.name}`}
-                className="w-full h-48 object-cover rounded-xl border border-line"
-              />
+              <ImageViewer src={item.imageUrl} alt={`Photo of ${item.name}`} />
             </div>
           )}
 

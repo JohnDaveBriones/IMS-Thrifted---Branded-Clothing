@@ -11,6 +11,11 @@ const PUBLIC_PATHS = ["/login"];
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Static assets (images, fonts, etc.) must be served without auth checks.
+  if (/\.(png|jpe?g|gif|svg|ico|webp|avif|css|js|woff2?|ttf|eot|otf)$/i.test(pathname)) {
+    return NextResponse.next();
+  }
+
   const isPublic = PUBLIC_PATHS.some(
     (path) => pathname === path || pathname.startsWith(`${path}/`),
   );

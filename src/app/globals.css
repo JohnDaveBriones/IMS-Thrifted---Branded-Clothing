@@ -82,4 +82,20 @@
       text-sm font-medium text-ink transition hover:bg-panel-hover focus:outline-none focus:ring-2
       focus:ring-brand/15 disabled:cursor-not-allowed disabled:opacity-50;
   }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-danger/30 bg-danger-soft px-4 py-2.5
+      text-sm font-medium text-danger transition hover:bg-danger/10 focus:outline-none focus:ring-2
+      focus:ring-danger/20 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Skeleton loading placeholder for data tables and cards. */
+  .skeleton {
+    @apply animate-pulse rounded-xl border border-line bg-panel;
+  }
+
+  /* Zebra striping for data tables. */
+  .table-row-zebra:nth-child(even) {
+    @apply bg-panel/40;
+  }
 }

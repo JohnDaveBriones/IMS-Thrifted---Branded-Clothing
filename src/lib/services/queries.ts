@@ -163,6 +163,8 @@ export interface ReportsSummary {
     reason: string | null;
     changedAt: Date;
   }[];
+  historyTotal: number;
+  rejectionTotal: number;
 }
 
 async function statusTotals(): Promise<StatusTotal[]> {
@@ -230,17 +232,24 @@ export async function getAdminStats() {
 export async function getReportsSummary(options?: {
   rejectionLimit?: number;
   historyLimit?: number;
+  rejectionPage?: number;
+  historyPage?: number;
 }): Promise<ReportsSummary> {
   const rejectionLimit = options?.rejectionLimit ?? 25;
   const historyLimit = options?.historyLimit ?? 50;
+  const rejectionPage = options?.rejectionPage ?? 1;
+  const historyPage = options?.historyPage ?? 1;
 
-  const [totals, lowStock, rejectionReasons, history, totalItems] =
+  const [totals, lowStock, rejectionTotal, historyTotal, rejectionReasons, history, totalItems] =
     await Promise.all([
       statusTotals(),
       lowStockCategories(),
+      prisma.item.count({ where: { rejectionReason: { not: null } } }),
+      prisma.statusLog.count(),
       prisma.item.findMany({
         where: { rejectionReason: { not: null } },
         orderBy: { createdAt: "desc" },
+        skip: (rejectionPage - 1) * rejectionLimit,
         take: rejectionLimit,
         select: {
           id: true,
@@ -253,6 +262,7 @@ export async function getReportsSummary(options?: {
       }),
       prisma.statusLog.findMany({
         orderBy: { changedAt: "desc" },
+        skip: (historyPage - 1) * historyLimit,
         take: historyLimit,
         include: {
           item: { select: { id: true, name: true, brand: true } },
@@ -285,5 +295,7 @@ export async function getReportsSummary(options?: {
       reason: log.reason,
       changedAt: log.changedAt,
     })),
+    historyTotal,
+    rejectionTotal,
   };
 }

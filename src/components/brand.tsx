@@ -1,24 +1,17 @@
 import Link from "next/link";
 
-export function BrandMark({ className = "h-10 w-10" }: { className?: string }) {
+export function BrandMark({ className = "h-20 w-20" }: { className?: string }) {
   return (
     <span
-      className={`grid shrink-0 place-items-center rounded-[10px] bg-brand text-white shadow-[0_2px_0_rgba(0,0,0,0.08)] ${className}`}
+      className={`grid shrink-0 place-items-center overflow-hidden rounded-[10px] ${className}`}
     >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.8}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="h-[62%] w-[62%]"
-        aria-hidden="true"
-      >
-        <rect x="5.5" y="4" width="13" height="16.5" rx="2.5" />
-        <path d="M9 5.5h6" />
-        <path d="m9.2 13 2.2 2.3 4-4.4" />
-      </svg>
+      <img
+        src="/brand.png"
+        alt="Thrifted & Branded logo"
+        className="h-[90%] w-[90%] object-contain"
+        loading="eager"
+        decoding="sync"
+      />
     </span>
   );
 }
@@ -32,7 +25,7 @@ export function Brand({
 }) {
   return (
     <Link href={href} className="flex items-center gap-3">
-      <BrandMark className={compact ? "h-9 w-9" : "h-10 w-10"} />
+      <BrandMark className={compact ? "h-16 w-16" : "h-20 w-20"} />
       <span className="min-w-0">
         <span
           className={`block font-display leading-tight text-ink ${
